@@ -1,0 +1,3 @@
+dependencies:
+  Soldered-Relay-ESP-IDF-Component:
+    path: "../../.."

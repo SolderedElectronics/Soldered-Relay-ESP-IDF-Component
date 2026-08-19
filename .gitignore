@@ -11,6 +11,8 @@ dependencies.lock
 .vscode/
 .idea/
 *.swp
+.cache/
+.clangd
 
 # python
 __pycache__/

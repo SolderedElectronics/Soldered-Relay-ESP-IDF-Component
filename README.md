@@ -1,40 +1,28 @@
-# Soldered NAZIV PROIZVODA Component
+# Soldered Relay Component
 
-| ![Product name](https://upload.wikimedia.org/wikipedia/commons/8/8f/Example_image.svg) |
-| :------------------------------------------------------------------------------------: |
-|                      [NAZIV PROIZVODA](https://www.solde.red/SKU)                      |
+ESP-IDF driver for Soldered relay boards: single-channel and multi-channel boards wired directly to GPIO pins, and [Qwiic/easyC](https://soldered.com/collections/qwiic-ecosystem) relay boards driven over I2C.
 
-OPIS PROIZVODA + LINK NA [Qwiic ecosystem](https://soldered.com/collections/qwiic-ecosystem).
-
-### Using the template
-
-Before publishing a new component make sure to replace:
-
-- `NAZIV PROIZVODA`, `OPIS PROIZVODA`, product image, SKU link, and the "Original source" line in this README
-- `version`, `description`, `url` in `idf_component.yml`
-- `components:` name and `namespace:` in `.github/workflows/upload_component.yml`
-- filenames in `src/` and `include/` plus matching `SRCS` and `INCLUDE_DIRS` in `CMakeLists.txt` and `#include` in the `.c` file
-- dependency key in `examples/.../idf_component.yml` (path stays `../../..`)
-- `@file`, `@brief`, `@param`, `@return` Doxygen comments in `include/*.h`, `src/*.c`, and `examples/basic/main/main.c` to describe the real API
-
-Also make sure to add examples.
-
-Run `./format.sh` before committing to auto-format `src/`, `include/`, and the example against the project's astyle rules (`.astyle-rules.yml`). CI runs the same check on every push/PR via `.github/workflows/format-check.yml` and fails on unformatted code.
-
-**Remove this section of README after everything is done!**
-
-For uploading to Registry you need to register a trusted publisher under a component. To make the release to the registry you must bump `version` in `idf_component.yml` to `X.Y.Z`, push that commit, and confirm Format Check + Build Examples both pass on it (Actions tab) before tagging. Only once both are green: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+[1-channel relay board with easyC (SKU 333021)](https://solde.red/333021) &middot; [Relay boards collection](https://soldered.com/collections/relays-high-power-switching)
 
 ### Repository Contents
 
 - **/src** - source files (.c)
 - **/include** - header files (.h)
 - **/examples** - examples for using the library
+  - `basic` - single relay wired to a GPIO pin
+  - `4channel` - four relays wired to GPIO pins
+  - `qwiic` - one Qwiic/easyC relay board channel, driven over I2C
 - **_other_** - idf_component.yml manifest file for ESP Component Registry
+
+### Usage
+
+**GPIO-wired relays** (`basic`, `4channel` examples): connect the relay module's control pin to a GPIO, then call `relay_init()` followed by `relay_on()`/`relay_off()`/`relay_toggle()`.
+
+**Qwiic/easyC relay boards** (`qwiic` example): connect the board via its Qwiic connector to an I2C bus, then call `relay_init_qwiic()` with an already-initialized `i2c_master_bus_handle_t`, the board's I2C address (default `0x30`, switch-selectable on the board), and the channel to control. After that, the same `relay_on()`/`relay_off()`/`relay_toggle()`/`relay_get_state()` calls work identically regardless of backend.
 
 ### Hardware design
 
-You can find hardware design for this board in _NAZIV PROIZVODA_ hardware repository.
+Hardware design, BOM, gerbers, and 3D files for these boards are in their respective hardware repositories, e.g. [1-channel-relay-board-hardware-design](https://github.com/SolderedElectronics/1-channel-relay-board-hardware-design) and [1-channel-relay-board-qwiic-hardware-design](https://github.com/SolderedElectronics/1-channel-relay-board-qwiic-hardware-design).
 
 ### Documentation
 
@@ -49,10 +37,6 @@ At Soldered, we design and manufacture a wide selection of electronic products t
 - [Web Store](https://www.soldered.com/shop)
 - [Tutorials & Projects](https://soldered.com/learn)
 - [Documentation](https://docs.soldered.com)
-
-### Original source
-
-This library is possible thanks to original [arduino-mcp23017](https://github.com/blemasle/arduino-mcp23017) library. Thank you, blemasle.
 
 ### Open-source license
 
