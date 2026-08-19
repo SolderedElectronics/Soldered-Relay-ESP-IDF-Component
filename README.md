@@ -1,8 +1,10 @@
 # Soldered Relay Component
 
-ESP-IDF driver for Soldered relay boards: single-channel and multi-channel boards wired directly to GPIO pins, and [Qwiic/easyC](https://soldered.com/collections/qwiic-ecosystem) relay boards driven over I2C.
+| ![Relay](https://cms.soldered.com/products/333021/media/333021_featured-photo_03c689.jpg) |
+| :-----------------------------------------------------------------------------------------: |
+|                       [Relay](https://solde.red/333021)                       |
 
-[1-channel relay board with easyC (SKU 333021)](https://solde.red/333021) &middot; [Relay boards collection](https://soldered.com/collections/relays-high-power-switching)
+ESP-IDF driver for Soldered relay boards, wired directly to GPIO pins or connected over I2C via [Qwiic/easyC](https://soldered.com/collections/qwiic-ecosystem).
 
 ### Repository Contents
 
